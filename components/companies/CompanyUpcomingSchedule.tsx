@@ -6,7 +6,6 @@ import { updateCompany } from "@/lib/actions/companies";
 import { deleteCompanyEvent } from "@/lib/actions/company-events";
 import { deleteTask } from "@/lib/actions/tasks";
 import { Badge } from "@/components/ui/Badge";
-import { LinkifiedText } from "@/components/ui/LinkifiedText";
 import { Card } from "@/components/ui/Card";
 import {
   formatDateFull,
@@ -74,7 +73,7 @@ export function CompanyUpcomingSchedule({
           <div className="shrink-0 w-20 text-right">
             <p
               className={`text-xs font-medium ${
-                overdue ? "text-red-600" : "text-accent"
+                overdue ? "text-red-600 dark:text-red-400" : "text-accent"
               }`}
             >
               {daysLabel}
@@ -93,8 +92,10 @@ export function CompanyUpcomingSchedule({
               <span className="text-sm font-medium truncate">{item.title}</span>
             </div>
             {item.memo && (
-              <p className="text-xs text-muted-foreground mt-1 line-clamp-2">
-                <LinkifiedText text={item.memo} />
+              /* 行全体がリンクなので、メモの中の URL はここではリンクにしない
+                 （リンクの中にリンクがあると表示が崩れる）。開いた先の詳細で押せる */
+              <p className="mt-1 line-clamp-2 break-all text-xs text-muted-foreground">
+                {item.memo}
               </p>
             )}
           </div>
@@ -106,7 +107,7 @@ export function CompanyUpcomingSchedule({
             disabled={isPending}
             aria-label={`${item.title} を削除`}
             title="ゴミ箱へ移動"
-            className="shrink-0 px-2.5 text-muted-foreground transition-colors hover:text-red-600 disabled:opacity-50"
+            className="shrink-0 px-3 text-muted-foreground transition-colors hover:bg-red-500/10 hover:text-red-600 dark:hover:text-red-400 disabled:opacity-50"
           >
             ✕
           </button>
@@ -118,7 +119,7 @@ export function CompanyUpcomingSchedule({
   return (
     <Card className="border-accent/30 bg-accent/5 shadow-sm">
       <div className="mb-3">
-        <h2 className="text-sm font-medium text-foreground">予定一覧（近い順）</h2>
+        <h2 className="text-base font-semibold text-foreground">予定一覧（近い順）</h2>
         <p className="text-xs text-muted-foreground mt-0.5">
           締切・面接・インターン・説明会・タスクなど
         </p>

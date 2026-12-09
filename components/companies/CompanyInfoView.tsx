@@ -166,7 +166,7 @@ function SecretValue({ companyId }: { companyId: string }) {
         type="button"
         onClick={toggle}
         disabled={isPending}
-        className="shrink-0 text-xs text-accent hover:underline disabled:opacity-60"
+        className="shrink-0 rounded-md border border-border bg-card px-2 py-1 text-xs text-foreground shadow-xs hover:bg-muted disabled:opacity-60"
       >
         {value !== null ? "隠す" : "表示"}
       </button>
@@ -174,11 +174,11 @@ function SecretValue({ companyId }: { companyId: string }) {
         type="button"
         onClick={copy}
         disabled={isPending}
-        className="shrink-0 text-xs text-accent hover:underline disabled:opacity-60"
+        className="shrink-0 rounded-md border border-border bg-card px-2 py-1 text-xs text-foreground shadow-xs hover:bg-muted disabled:opacity-60"
       >
         {copied ? "コピー済" : "コピー"}
       </button>
-      {error && <span className="text-xs text-red-600">{error}</span>}
+      {error && <span className="text-xs text-red-600 dark:text-red-400">{error}</span>}
     </span>
   );
 }
@@ -200,7 +200,7 @@ function CopyValue({ value, mono }: { value: string; mono?: boolean }) {
       <button
         type="button"
         onClick={copy}
-        className="shrink-0 text-xs text-accent hover:underline"
+        className="shrink-0 rounded-md border border-border bg-card px-2 py-1 text-xs text-foreground shadow-xs hover:bg-muted"
       >
         {copied ? "コピー済" : "コピー"}
       </button>

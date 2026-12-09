@@ -10,6 +10,7 @@ import {
   type CompanyEvent,
   type CompanyEventType,
 } from "@/types";
+import { ToggleHint, toggleRowClass } from "@/components/ui/Disclosure";
 
 /**
  * その企業の説明会・インターンなどの「参加後の記録」だけを抜き出してまとめ読みする欄。
@@ -39,7 +40,7 @@ export function CompanyEventNotes({ events }: { events: CompanyEvent[] }) {
   return (
     <Card>
       <div className="mb-3">
-        <h2 className="text-sm font-medium text-foreground">参加後の記録</h2>
+        <h2 className="text-base font-semibold text-foreground">参加後の記録</h2>
         <p className="mt-0.5 text-xs text-muted-foreground">
           面接・GD・説明会・インターンの内容をまとめています（事前メモは除く）
         </p>
@@ -61,13 +62,9 @@ export function CompanyEventNotes({ events }: { events: CompanyEvent[] }) {
                 <button
                   type="button"
                   onClick={() => toggle(event.id)}
-                  className="flex w-full items-center gap-2 px-3 py-2.5 text-left transition-colors hover:bg-muted/40"
+                  aria-expanded={open}
+                  className={`${toggleRowClass} px-3 py-2.5`}
                 >
-                  <span
-                    className={`shrink-0 text-xs text-muted-foreground transition-transform ${open ? "rotate-90" : ""}`}
-                  >
-                    ▶
-                  </span>
                   <Badge className="shrink-0 bg-muted text-muted-foreground">
                     {COMPANY_EVENT_TYPE_LABELS[event.type as CompanyEventType]}
                   </Badge>
@@ -77,6 +74,7 @@ export function CompanyEventNotes({ events }: { events: CompanyEvent[] }) {
                   <span className="shrink-0 text-xs text-muted-foreground">
                     {event.event_date ? formatDate(event.event_date) : "日程未定"}
                   </span>
+                  <ToggleHint open={open} />
                 </button>
                 {open && (
                   <div className="whitespace-pre-wrap border-t border-border px-3 py-2.5 text-sm text-foreground">

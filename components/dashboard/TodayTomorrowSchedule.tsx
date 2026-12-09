@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
+import { SectionHeader } from "@/components/ui/SectionHeader";
 import { formatDateFull, formatWeekday } from "@/lib/utils";
 import type { ScheduleItem } from "@/types";
 
@@ -17,12 +18,7 @@ export function TodayTomorrowSchedule({
 }) {
   return (
     <section>
-      <div className="flex justify-between mb-3">
-        <h2 className="text-sm font-medium">今日・明日の予定</h2>
-        <Link href="/calendar" className="text-xs text-muted-foreground hover:underline">
-          カレンダー →
-        </Link>
-      </div>
+      <SectionHeader title="今日・明日の予定" href="/calendar" linkLabel="カレンダー" />
       <div className="grid sm:grid-cols-2 gap-4 [&>*]:min-w-0">
         <DaySchedule
           label="今日"

@@ -78,11 +78,11 @@ export function CalendarView({ events }: { events: CalendarEvent[] }) {
                 setSelectedDay(selectedDay === day ? null : day);
               }
             }}
-            className={`bg-card min-h-[72px] p-1 ${day === null ? "bg-muted/30" : ""} ${
+            className={`bg-card min-h-[52px] sm:min-h-[76px] min-w-0 p-1 ${day === null ? "bg-muted/30" : ""} ${
               day !== null && (eventsByDay[day]?.length ?? 0) > 0
                 ? "cursor-pointer hover:bg-muted/40 transition-colors"
                 : ""
-            } ${selectedDay === day ? "ring-2 ring-inset ring-accent" : ""}`}
+            } ${day !== null && selectedDay === day ? "ring-2 ring-inset ring-accent" : ""}`}
           >
             {day !== null && (
               <>
@@ -93,18 +93,29 @@ export function CalendarView({ events }: { events: CalendarEvent[] }) {
                 >
                   {day}
                 </span>
-                <div className="mt-0.5 space-y-0.5">
+                {/* スマホ幅では文字が読めないほど小さくなるので、色の点だけ出してタップで一覧を開く */}
+                <div className="mt-1 flex flex-wrap items-center gap-0.5 sm:hidden" aria-hidden>
+                  {(eventsByDay[day] ?? []).slice(0, 4).map((e) => (
+                    <span key={e.id} className={getCalendarEventColor(e.type)}>
+                      <span className="block h-1.5 w-1.5 rounded-full bg-current" />
+                    </span>
+                  ))}
+                  {(eventsByDay[day]?.length ?? 0) > 4 && (
+                    <span className="text-[11px] leading-none text-muted-foreground">+</span>
+                  )}
+                </div>
+                <div className="mt-0.5 hidden space-y-0.5 sm:block">
                   {(eventsByDay[day] ?? []).slice(0, 2).map((e) => (
                     <span
                       key={e.id}
-                      className={`block text-[10px] leading-tight truncate rounded px-0.5 ${getCalendarEventColor(e.type)}`}
+                      className={`block text-[11px] leading-snug truncate rounded px-1 ${getCalendarEventColor(e.type)}`}
                     >
                       {e.title}
                     </span>
                   ))}
                   {(eventsByDay[day]?.length ?? 0) > 2 && (
-                    <span className="text-[10px] text-muted-foreground">
-                      +{(eventsByDay[day]?.length ?? 0) - 2}
+                    <span className="text-[11px] text-muted-foreground">
+                      ほか{(eventsByDay[day]?.length ?? 0) - 2}件
                     </span>
                   )}
                 </div>
@@ -135,7 +146,7 @@ export function CalendarView({ events }: { events: CalendarEvent[] }) {
                     className="flex items-start gap-2 rounded-lg border border-border bg-card px-3 py-2 hover:bg-muted/30 transition-colors"
                   >
                     <span
-                      className={`mt-0.5 shrink-0 rounded px-1.5 py-0.5 text-[10px] font-medium ${getCalendarEventColor(e.type)}`}
+                      className={`mt-0.5 shrink-0 rounded px-1.5 py-0.5 text-[11px] font-medium ${getCalendarEventColor(e.type)}`}
                     >
                       {getCalendarEventTypeLabel(e.type)}
                     </span>

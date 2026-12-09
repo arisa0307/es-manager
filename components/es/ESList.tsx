@@ -9,6 +9,7 @@ import { ESSubmissionCard } from "./ESSubmissionCard";
 import type { Company, ESSubmissionWithDetails } from "@/types";
 import { itemDomId } from "@/lib/item-links";
 import { replaceQuery, useItemHighlight } from "@/lib/use-item-highlight";
+import { ToggleHint, toggleRowClass } from "@/components/ui/Disclosure";
 
 export function ESList({
   submissions,
@@ -72,6 +73,13 @@ export function ESList({
       return next;
     });
 
+  const allGroupsOpen = groups.length > 0 && groups.every((g) => isOpen(g.key));
+  const setAllGroups = (openAll: boolean) => {
+    const next = new Set(openAll ? groups.map((g) => g.key) : []);
+    replaceQuery({ groups: [...next].join(",") || null, item: null });
+    setOpen(next);
+  };
+
   if (submissions.length === 0 && !showForm) {
     return (
       <EmptyState
@@ -94,9 +102,18 @@ export function ESList({
         </Card>
       )}
 
-      {!showForm && (
-        <Button onClick={() => setShowForm(true)}>+ ES提出を登録</Button>
-      )}
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        {!showForm ? (
+          <Button onClick={() => setShowForm(true)}>+ ES提出を登録</Button>
+        ) : (
+          <span />
+        )}
+        {groups.length > 1 && (
+          <Button variant="secondary" size="sm" onClick={() => setAllGroups(!allGroupsOpen)}>
+            {allGroupsOpen ? "企業をすべて閉じる" : "企業をすべて開く"}
+          </Button>
+        )}
+      </div>
 
       <div className="space-y-3">
         {groups.map((group) => (
@@ -105,17 +122,13 @@ export function ESList({
               type="button"
               onClick={() => toggle(group.key)}
               aria-expanded={isOpen(group.key)}
-              className="mb-2 flex w-full items-center gap-2 rounded-md -mx-1 px-1 py-0.5 text-left hover:bg-muted/60"
+              className={`${toggleRowClass} mb-2 border border-border bg-card px-3 py-2.5`}
             >
-              <span
-                className={`text-xs text-muted-foreground transition-transform ${isOpen(group.key) ? "rotate-90" : ""}`}
-              >
-                ▶
-              </span>
-              <span className="text-sm font-medium">{group.name}</span>
-              <span className="text-xs text-muted-foreground">
+              <span className="min-w-0 truncate text-sm font-medium">{group.name}</span>
+              <span className="shrink-0 text-xs text-muted-foreground">
                 {group.items.length}提出
               </span>
+              <ToggleHint open={isOpen(group.key)} className="ml-auto" />
             </button>
             {isOpen(group.key) && (
               <div className="space-y-3">

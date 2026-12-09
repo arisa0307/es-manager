@@ -4,8 +4,8 @@ import { getTasks } from "@/lib/actions/tasks";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { TaskFilters } from "@/components/tasks/TaskFilters";
 import { TaskList } from "@/components/tasks/TaskList";
-import { Card } from "@/components/ui/Card";
 import { getFeatureFlags } from "@/lib/features-server";
+import { Alert } from "@/components/ui/Alert";
 
 export const dynamic = "force-dynamic";
 
@@ -61,9 +61,7 @@ export default async function TasksPage({
         <TaskFilters />
       </Suspense>
       {error ? (
-        <Card className="border-red-500/30 bg-red-500/5">
-          <p className="text-sm text-red-600">{error}</p>
-        </Card>
+        <Alert>{error}</Alert>
       ) : (
         <TaskList tasks={tasks} companies={companies} initialItem={params.item ?? null} />
       )}

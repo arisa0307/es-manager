@@ -42,6 +42,7 @@ import {
   type FocusTargetInput,
   type TaskWithCompany,
 } from "@/types";
+import { Alert } from "@/components/ui/Alert";
 
 /** 計測が長すぎるとき「まだ続けていますか？」を出す間隔 */
 const LONG_SESSION_SEC = 3 * 60 * 60;
@@ -356,7 +357,7 @@ export function FocusBoard({
   return (
     <div className="max-w-2xl mx-auto">
       <div className="mb-6 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <h1 className="text-lg font-semibold">集中</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-foreground">集中</h1>
         <div className="text-sm text-muted-foreground">
           今日{" "}
           <span className="font-semibold text-foreground tabular-nums">
@@ -369,9 +370,7 @@ export function FocusBoard({
       </div>
 
       {error && (
-        <Card className="mb-4 border-red-500/30 bg-red-500/5">
-          <p className="text-sm text-red-600">{error}</p>
-        </Card>
+        <Alert className="mb-4">{error}</Alert>
       )}
 
       {/* ストップウォッチ */}
@@ -583,7 +582,7 @@ export function FocusBoard({
                 </span>
                 {t.deadline && (
                   <span
-                    className={`text-xs ${isOverdue(t.deadline, t.is_done) ? "text-red-600" : "text-muted-foreground"}`}
+                    className={`text-xs ${isOverdue(t.deadline, t.is_done) ? "text-red-600 dark:text-red-400" : "text-muted-foreground"}`}
                   >
                     {formatDate(t.deadline)}
                   </span>
@@ -657,7 +656,7 @@ export function FocusBoard({
                         )}
                         {t.deadline && (
                           <span
-                            className={`text-xs ${isOverdue(t.deadline, t.is_done) ? "text-red-600 font-medium" : "text-muted-foreground"}`}
+                            className={`text-xs ${isOverdue(t.deadline, t.is_done) ? "text-red-600 dark:text-red-400 font-medium" : "text-muted-foreground"}`}
                           >
                             {formatDate(t.deadline)}
                           </span>

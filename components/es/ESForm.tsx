@@ -81,7 +81,7 @@ export function ESForm({
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
       {error && (
-        <p className="text-sm text-red-600 bg-red-500/10 rounded-md px-3 py-2">
+        <p className="text-sm text-red-600 dark:text-red-400 bg-red-500/10 rounded-md px-3 py-2">
           {error}
         </p>
       )}
@@ -145,7 +145,7 @@ export function ESForm({
         <div className="flex justify-between mb-1">
           <label className="text-xs text-muted-foreground">回答</label>
           <span
-            className={`text-xs ${isOver ? "text-red-600 font-medium" : "text-muted-foreground"}`}
+            className={`text-xs ${isOver ? "text-red-600 dark:text-red-400 font-medium" : "text-muted-foreground"}`}
           >
             {words}
             {limit !== null && ` / ${limit}`} 文字

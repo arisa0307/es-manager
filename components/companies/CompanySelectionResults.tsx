@@ -17,7 +17,7 @@ export function CompanySelectionResults({
   return (
     <Card>
       <div className="mb-3">
-        <h2 className="text-sm font-medium text-foreground">選考の結果</h2>
+        <h2 className="text-base font-semibold text-foreground">選考の結果</h2>
         <p className="mt-0.5 text-xs text-muted-foreground">
           予定・タスクの両方から、結果を記録したものをまとめています
         </p>

@@ -49,7 +49,7 @@ export function TemplateForm({
 
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
-      {error && <p className="text-sm text-red-600 bg-red-500/10 px-3 py-2 rounded-md">{error}</p>}
+      {error && <p className="text-sm text-red-600 dark:text-red-400 bg-red-500/10 px-3 py-2 rounded-md">{error}</p>}
       <div>
         <label className="block text-xs text-muted-foreground mb-1">タイトル *</label>
         <Input name="title" required defaultValue={template?.title} />
