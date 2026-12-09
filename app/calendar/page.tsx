@@ -16,6 +16,7 @@ import { Button } from "@/components/ui/Button";
 import { CopyableInput } from "@/components/ui/CopyableInput";
 import { formatTimeRange } from "@/lib/utils";
 import type { CalendarEvent } from "@/types";
+import { Alert } from "@/components/ui/Alert";
 
 export const dynamic = "force-dynamic";
 
@@ -108,9 +109,7 @@ export default async function CalendarPage() {
         description="一般予定・企業締切・タスク・面接/インターン"
       />
       {error ? (
-        <Card className="border-red-500/30 bg-red-500/5">
-          <p className="text-sm text-red-600">{error}</p>
-        </Card>
+        <Alert>{error}</Alert>
       ) : (
         <Suspense>
           <CalendarView events={events} />
@@ -118,18 +117,18 @@ export default async function CalendarPage() {
       )}
       <Card className="mt-6">
         <div className="space-y-3">
-          <h2 className="text-sm font-medium">Macカレンダー連携（自動同期）</h2>
+          <h2 className="text-base font-semibold">Macカレンダー連携（自動同期）</h2>
           <p className="text-xs text-muted-foreground">
             2つのURLをそれぞれMacカレンダーの「新規カレンダー購読」に貼り付けると自動同期できます。
             色はカレンダーごとに決まるので、購読時に「重要な予定」だけ目立つ色を選んでください。
             以前の購読URLを登録済みの場合は、予定が重複しないよう先に削除してください。
           </p>
           {!appBaseUrl ? (
-            <p className="text-xs text-red-600">
+            <p className="text-xs text-red-600 dark:text-red-400">
               NEXT_PUBLIC_APP_URL が未設定のため購読URLを表示できません。
             </p>
           ) : feedError ? (
-            <p className="text-xs text-red-600">{feedError}</p>
+            <p className="text-xs text-red-600 dark:text-red-400">{feedError}</p>
           ) : feedToken ? (
             <div className="space-y-2">
               <div className="space-y-1">

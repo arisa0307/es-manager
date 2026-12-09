@@ -126,7 +126,7 @@ export function CompanyTable({ companies }: { companies: Company[] }) {
                   />
                 </td>
                 <td
-                  className={`px-3 py-2.5 ${isOverdue(c.deadline, false) ? "text-red-600 font-medium" : "text-muted-foreground"}`}
+                  className={`px-3 py-2.5 ${isOverdue(c.deadline, false) ? "text-red-600 dark:text-red-400 font-medium" : "text-muted-foreground"}`}
                 >
                   {formatDate(c.deadline)}
                 </td>
@@ -186,7 +186,7 @@ export function CompanyTable({ companies }: { companies: Company[] }) {
                 colorClass={getStatusColor(c.status as CompanyStatus)}
               />
               <span
-                className={`text-xs ${isOverdue(c.deadline, false) ? "text-red-600" : "text-muted-foreground"}`}
+                className={`text-xs ${isOverdue(c.deadline, false) ? "text-red-600 dark:text-red-400" : "text-muted-foreground"}`}
               >
                 締切 {formatDate(c.deadline)}
               </span>

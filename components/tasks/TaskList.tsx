@@ -23,6 +23,7 @@ import {
   type TaskPriority,
   type TaskWithCompany,
 } from "@/types";
+import { ToggleHint, toggleRowClass } from "@/components/ui/Disclosure";
 
 export function TaskList({
   tasks,
@@ -151,19 +152,22 @@ export function TaskList({
             id={itemDomId.task(task.id)}
             className={`scroll-mt-24 transition-shadow ${task.is_done ? "opacity-60" : ""} ${depth > 0 ? "ml-6 border-l-2 border-l-accent/30" : ""}`}
           >
-            <div className="flex items-start gap-3">
+            {/* スマホでは操作ボタンを下に回して、本文の幅を確保する */}
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:gap-3">
+              <div className="flex min-w-0 flex-1 items-start gap-3">
               <input
                 type="checkbox"
                 checked={task.is_done}
                 onChange={() => toggleDone(task.id, !task.is_done)}
-                className="mt-1 h-4 w-4 rounded border-border"
+                aria-label={task.is_done ? "未完了に戻す" : "完了にする"}
+                className="mt-1 h-4 w-4 shrink-0 rounded border-border"
               />
               <div className="flex-1 min-w-0">
                 <p className={`text-sm font-medium ${task.is_done ? "line-through text-muted-foreground" : ""}`}>
                   {task.title}
                 </p>
                 {task.memo && (
-                  <p className="text-xs text-muted-foreground mt-0.5">
+                  <p className="mt-0.5 break-words text-xs text-muted-foreground">
                     <LinkifiedText text={task.memo} />
                   </p>
                 )}
@@ -190,7 +194,7 @@ export function TaskList({
                     </Badge>
                   )}
                   {task.deadline && (
-                    <span className={`text-xs ${isOverdue(task.deadline, task.is_done) ? "text-red-600 font-medium" : "text-muted-foreground"}`}>
+                    <span className={`text-xs ${isOverdue(task.deadline, task.is_done) ? "text-red-600 dark:text-red-400 font-medium" : "text-muted-foreground"}`}>
                       {formatDate(task.deadline)}
                     </span>
                   )}
@@ -206,7 +210,8 @@ export function TaskList({
                   )}
                 </div>
               </div>
-              <div className="flex gap-1">
+              </div>
+              <div className="flex justify-end gap-1 sm:shrink-0">
                 <Button
                   variant="ghost"
                   size="sm"
@@ -231,9 +236,10 @@ export function TaskList({
           onToggle={(e) => setDoneOpen(e.currentTarget.open)}
           className="group"
         >
-          <summary className="flex cursor-pointer list-none items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
-            <span className="transition-transform group-open:rotate-90">▸</span>
-            完了済み（{doneTasks.length}）
+          <summary className={`${toggleRowClass} border border-border bg-card px-3 py-2.5 text-sm`}>
+            <span className="font-medium text-foreground">完了済みのタスク</span>
+            <span className="text-muted-foreground">{doneTasks.length}件</span>
+            <ToggleHint className="ml-auto" />
           </summary>
           <div className={`mt-2 space-y-1 ${isPending ? "opacity-60" : ""}`}>
             {doneTasks.map((task) =>
@@ -268,24 +274,29 @@ export function TaskList({
                     {formatDate(task.deadline)}
                   </span>
                 )}
-                <button
+                <Button
                   type="button"
+                  variant="ghost"
+                  size="sm"
                   onClick={() => {
                     setShowForm(false);
                     setEditing(task);
                   }}
-                  className="shrink-0 text-xs text-muted-foreground hover:text-foreground"
+                  className="shrink-0"
                 >
                   編集
-                </button>
-                <button
+                </Button>
+                <Button
+                  type="button"
+                  variant="dangerGhost"
+                  size="sm"
                   onClick={() => {
                     if (confirm("ゴミ箱へ移動しますか？")) removeTask(task.id);
                   }}
-                  className="shrink-0 text-xs text-muted-foreground hover:text-red-600"
+                  className="shrink-0"
                 >
                   ゴミ箱へ
-                </button>
+                </Button>
               </div>
               )
             )}

@@ -53,6 +53,7 @@ import {
   type Task,
   type TaskPriority,
 } from "@/types";
+import { ToggleHint, toggleRowClass } from "@/components/ui/Disclosure";
 
 export function CompanyDetail({
   company,
@@ -208,13 +209,13 @@ export function CompanyDetail({
           </Badge>
           {company.deadline && (
             <span
-              className={`text-xs ${isOverdue(company.deadline, false) ? "text-red-600 font-medium" : "text-muted-foreground"}`}
+              className={`text-xs ${isOverdue(company.deadline, false) ? "text-red-600 dark:text-red-400 font-medium" : "text-muted-foreground"}`}
             >
               締切 {formatDate(company.deadline)}
             </span>
           )}
         </div>
-        <div className="mt-3 flex items-center gap-2">
+        <div className="mt-3 flex min-w-0 items-center gap-2">
           <span className="shrink-0 text-xs font-medium text-muted-foreground">
             進捗状況
           </span>
@@ -304,14 +305,12 @@ export function CompanyDetail({
                 <button
                   type="button"
                   onClick={() => setShowPastEvents((v) => !v)}
-                  className="flex items-center gap-1.5 text-xs text-muted-foreground transition-colors hover:text-foreground"
+                  aria-expanded={showPastEvents}
+                  className={`${toggleRowClass} -mx-2 px-2 py-2 text-sm`}
                 >
-                  <span
-                    className={`transition-transform ${showPastEvents ? "rotate-90" : ""}`}
-                  >
-                    ▶
-                  </span>
-                  終了した予定 {pastEvents.length}件を{showPastEvents ? "隠す" : "表示"}
+                  <span className="text-muted-foreground">終了した予定</span>
+                  <span className="text-muted-foreground">{pastEvents.length}件</span>
+                  <ToggleHint open={showPastEvents} className="ml-auto" />
                 </button>
                 {showPastEvents && (
                   <div className="mt-2 space-y-2 opacity-80">
@@ -420,7 +419,7 @@ export function CompanyDetail({
                   id={itemDomId.task(task.id)}
                   className="scroll-mt-24 rounded-lg border border-border bg-muted/20 px-3 py-2.5 transition-shadow"
                 >
-                  <div className="flex items-start gap-3">
+                  <div className="flex flex-wrap items-start gap-x-3 gap-y-2">
                     <input
                       type="checkbox"
                       checked={task.is_done}
@@ -432,7 +431,7 @@ export function CompanyDetail({
                       className="mt-1 h-4 w-4 rounded border-border"
                       aria-label="完了/未完了"
                     />
-                    <div className="min-w-0 flex-1">
+                    <div className="min-w-0 flex-1 basis-[calc(100%-1.75rem)] sm:basis-0">
                       <div className="flex items-center gap-2 flex-wrap">
                         <span
                           className={
@@ -455,19 +454,19 @@ export function CompanyDetail({
                         )}
                         {task.deadline && (
                           <span
-                            className={`text-xs ${isOverdue(task.deadline, task.is_done) ? "text-red-600" : "text-muted-foreground"}`}
+                            className={`text-xs ${isOverdue(task.deadline, task.is_done) ? "text-red-600 dark:text-red-400" : "text-muted-foreground"}`}
                           >
                             {formatDate(task.deadline)}
                           </span>
                         )}
                       </div>
                       {task.memo && (
-                        <p className="text-xs text-muted-foreground mt-1">
+                        <p className="mt-1 break-words text-xs text-muted-foreground">
                           <LinkifiedText text={task.memo} />
                         </p>
                       )}
                     </div>
-                    <div className="flex shrink-0 gap-1">
+                    <div className="ml-auto flex shrink-0 gap-1">
                       <Button
                         variant="ghost"
                         size="sm"
@@ -605,7 +604,7 @@ export function CompanyDetail({
             className="space-y-3"
           >
             {saveError && (
-              <p className="rounded-md bg-red-500/10 px-3 py-2 text-sm text-red-600">
+              <p className="rounded-md bg-red-500/10 px-3 py-2 text-sm text-red-600 dark:text-red-400">
                 {saveError}
               </p>
             )}
@@ -679,21 +678,18 @@ function SectionHeader({
         <button
           type="button"
           onClick={onToggle}
-          className="flex items-center gap-1.5 text-sm font-medium text-foreground"
+          className={`${toggleRowClass} -mx-2 mr-2 min-w-0 flex-1 px-2 py-1.5`}
           aria-expanded={!collapsed}
         >
-          <span
-            className={`text-xs text-muted-foreground transition-transform ${collapsed ? "" : "rotate-90"}`}
-          >
-            ▸
-          </span>
-          {title}
+          <span className="text-base font-semibold text-foreground">{title}</span>
           {typeof count === "number" && (
-            <span className="text-muted-foreground font-normal">（{count}）</span>
+            <span className="text-sm text-muted-foreground">{count}件</span>
           )}
+          {/* 畳んだ状態でも一覧は見えるので、「開く」ではなく「詳しく」と出す */}
+          <ToggleHint open={!collapsed} openLabel="詳しく" closeLabel="たたむ" className="ml-auto" />
         </button>
       ) : (
-        <h2 className="text-sm font-medium text-foreground">{title}</h2>
+        <h2 className="text-base font-semibold text-foreground">{title}</h2>
       )}
       {action}
     </div>
@@ -732,8 +728,8 @@ function EventCard({
           onCancel={onEditDone}
         />
       ) : (
-        <div className="flex items-start justify-between gap-3">
-          <div className="min-w-0">
+        <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-2">
+          <div className="min-w-0 flex-1 basis-full sm:basis-0">
             <div className="flex flex-wrap items-center gap-2">
               <Badge className={getEventTypeColor(event.type)}>
                 {event.type === "interview" && event.interview_round
@@ -784,11 +780,9 @@ function EventCard({
             )}
             {event.memo && (
               <details className="group/memo mt-2 rounded-md border border-border bg-card px-2.5 py-2">
-                <summary className="flex cursor-pointer list-none items-center gap-1.5 text-xs font-medium text-muted-foreground [&::-webkit-details-marker]:hidden">
-                  <span className="text-[10px] transition-transform group-open/memo:rotate-90">
-                    ▶
-                  </span>
+                <summary className={`${toggleRowClass} -mx-1 px-1 py-0.5 text-xs font-medium text-muted-foreground`}>
                   事前メモ
+                  <ToggleHint className="ml-auto" />
                 </summary>
                 <div className="mt-1.5 text-sm text-foreground">
                   <LinkifiedText text={event.memo} />
@@ -805,7 +799,7 @@ function EventCard({
               </div>
             )}
           </div>
-          <div className="flex gap-1 shrink-0">
+          <div className="ml-auto flex shrink-0 gap-1">
             <Button variant="secondary" size="sm" onClick={onEdit} disabled={isPending}>
               編集
             </Button>

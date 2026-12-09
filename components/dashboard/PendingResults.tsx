@@ -11,7 +11,7 @@ export function PendingResults({ items }: { items: PendingResult[] }) {
   return (
     <Card>
       <div className="mb-3">
-        <h2 className="text-sm font-medium text-foreground">
+        <h2 className="text-base font-semibold text-foreground">
           結果待ちの選考
           {items.length > 0 && (
             <span className="ml-1.5 text-muted-foreground">{items.length}件</span>

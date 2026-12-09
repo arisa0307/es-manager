@@ -30,7 +30,7 @@ export function FeatureToggles({ flags }: { flags: FeatureFlags }) {
   return (
     <div className="space-y-2">
       {error && (
-        <p className="rounded-md bg-red-500/10 px-3 py-2 text-sm text-red-600">{error}</p>
+        <p className="rounded-md bg-red-500/10 px-3 py-2 text-sm text-red-600 dark:text-red-400">{error}</p>
       )}
       <ul className="divide-y divide-border">
         {PERSONAL_FEATURES.map((f) => {

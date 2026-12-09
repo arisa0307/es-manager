@@ -5,8 +5,8 @@ import { getTemplates } from "@/lib/actions/templates";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { ESFilters } from "@/components/es/ESFilters";
 import { ESList } from "@/components/es/ESList";
-import { Card } from "@/components/ui/Card";
 import type { ESSubmissionWithDetails } from "@/types";
+import { Alert } from "@/components/ui/Alert";
 
 export const dynamic = "force-dynamic";
 
@@ -62,9 +62,7 @@ export default async function ESPage({
         <ESFilters companies={companies} />
       </Suspense>
       {error ? (
-        <Card className="border-red-500/30 bg-red-500/5">
-          <p className="text-sm text-red-600">{error}</p>
-        </Card>
+        <Alert>{error}</Alert>
       ) : (
         <ESList
           submissions={submissions}

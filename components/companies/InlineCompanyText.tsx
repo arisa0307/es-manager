@@ -74,7 +74,7 @@ export function InlineCompanyText({
       disabled={isPending}
       title="クリックで編集"
       className={cn(
-        "inline-flex max-w-full items-center rounded-md px-2 py-0.5 text-xs font-medium transition-colors disabled:opacity-50",
+        "inline-flex min-w-0 max-w-full items-center rounded-md px-2 py-0.5 text-xs font-medium transition-colors disabled:opacity-50",
         value
           ? "bg-indigo-500/10 text-indigo-700 hover:bg-indigo-500/20 dark:text-indigo-300"
           : "border border-dashed border-border text-muted-foreground hover:border-accent hover:text-accent",

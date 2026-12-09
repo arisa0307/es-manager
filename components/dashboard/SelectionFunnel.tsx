@@ -1,5 +1,6 @@
 import { Card } from "@/components/ui/Card";
 import type { StageStat } from "@/lib/actions/stats";
+import { Chevron, ToggleHint, toggleRowClass } from "@/components/ui/Disclosure";
 
 type Row = StageStat & { decided: number; rate: number | null };
 
@@ -81,16 +82,14 @@ export function SelectionFunnel({
   return (
     <Card className="p-0">
       <details className="group">
-        <summary className="flex cursor-pointer list-none items-center justify-between gap-2 p-4 [&::-webkit-details-marker]:hidden">
+        <summary className={`${toggleRowClass} justify-between rounded-xl p-4`}>
           <div>
-            <h2 className="text-sm font-medium text-foreground">選考の通過率</h2>
+            <h2 className="text-base font-semibold text-foreground">選考の通過率</h2>
             <p className="mt-0.5 text-xs text-muted-foreground">
               各ステップをタップすると通過/不通過の企業名が見られます
             </p>
           </div>
-          <span className="shrink-0 text-xs text-muted-foreground transition-transform group-open:rotate-90">
-            ▶
-          </span>
+          <ToggleHint />
         </summary>
 
         <div className="px-4 pb-4">
@@ -112,10 +111,8 @@ export function SelectionFunnel({
                 }
                 return (
                   <details key={r.stage} className="group/st">
-                    <summary className="flex cursor-pointer list-none items-start gap-1.5 [&::-webkit-details-marker]:hidden">
-                      <span className="mt-1 text-[10px] text-muted-foreground transition-transform group-open/st:rotate-90">
-                        ▶
-                      </span>
+                    <summary className={`${toggleRowClass} -mx-1.5 items-start px-1.5 py-1`}>
+                      <Chevron className="mt-0.5" />
                       <StatBar row={r} />
                     </summary>
                     <div className="mt-2 border-l border-border pl-3">

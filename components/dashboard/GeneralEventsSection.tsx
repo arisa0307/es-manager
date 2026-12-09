@@ -26,6 +26,7 @@ import {
   type GeneralEvent,
   type GeneralEventType,
 } from "@/types";
+import { ToggleHint, toggleRowClass } from "@/components/ui/Disclosure";
 
 export function GeneralEventsSection({
   events,
@@ -54,7 +55,7 @@ export function GeneralEventsSection({
     <section>
       <div className="flex items-center justify-between mb-3">
         <div>
-          <h2 className="text-sm font-medium">一般予定</h2>
+          <h2 className="text-base font-semibold">一般予定</h2>
           <p className="text-xs text-muted-foreground mt-0.5">
             期日なしは削除するまで残ります。過去の予定は必要なときだけ開けます
           </p>
@@ -118,9 +119,12 @@ export function GeneralEventsSection({
                 <button
                   type="button"
                   onClick={() => setShowPast(!showPast)}
-                  className="text-xs font-medium text-muted-foreground hover:text-foreground hover:underline"
+                  aria-expanded={showPast}
+                  className={`${toggleRowClass} -mx-2 px-2 py-2 text-sm`}
                 >
-                  {showPast ? "過去の予定を隠す" : `過去の予定を表示（${past.length}件）`}
+                  <span className="text-muted-foreground">過去の予定</span>
+                  <span className="text-muted-foreground">{past.length}件</span>
+                  <ToggleHint open={showPast} className="ml-auto" />
                 </button>
                 {showPast && (
                   <ul className="space-y-2 mt-2">
@@ -272,7 +276,7 @@ function GeneralEventForm({
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
       {error && (
-        <p className="text-sm text-red-600 bg-red-500/10 rounded-md px-3 py-2">{error}</p>
+        <p className="text-sm text-red-600 dark:text-red-400 bg-red-500/10 rounded-md px-3 py-2">{error}</p>
       )}
       <div className="grid grid-cols-2 gap-3">
         <Field label="種類">

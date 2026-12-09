@@ -3,8 +3,8 @@ import { getCompanies } from "@/lib/actions/companies";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { CompanyFilters } from "@/components/companies/CompanyFilters";
 import { CompanyTable } from "@/components/companies/CompanyTable";
-import { Card } from "@/components/ui/Card";
 import type { CompanySortField, SortOrder } from "@/types";
+import { Alert } from "@/components/ui/Alert";
 
 export const dynamic = "force-dynamic";
 
@@ -44,9 +44,7 @@ export default async function CompaniesPage({ searchParams }: Props) {
         <CompanyFilters />
       </Suspense>
       {error ? (
-        <Card className="border-red-500/30 bg-red-500/5">
-          <p className="text-sm text-red-600">{error}</p>
-        </Card>
+        <Alert>{error}</Alert>
       ) : (
         <CompanyTable companies={companies} />
       )}

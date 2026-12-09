@@ -28,7 +28,7 @@ export function NextActions({ rules }: { rules: RuleRecommendation[] }) {
     <Card>
       <div className="mb-3 flex items-start justify-between gap-3">
         <div>
-          <h2 className="text-sm font-medium text-foreground">今日の推奨アクション</h2>
+          <h2 className="text-base font-semibold text-foreground">今日の推奨アクション</h2>
           <p className="mt-0.5 text-xs text-muted-foreground">
             {aiEnabled
               ? "締切・進捗から自動抽出。AIで優先順位を整理することもできます"
@@ -49,7 +49,7 @@ export function NextActions({ rules }: { rules: RuleRecommendation[] }) {
       </div>
 
       {error && (
-        <p className="mb-2 rounded-md bg-red-500/10 px-3 py-2 text-xs text-red-600">
+        <p className="mb-2 rounded-md bg-red-500/10 px-3 py-2 text-xs text-red-600 dark:text-red-400">
           {error}
         </p>
       )}

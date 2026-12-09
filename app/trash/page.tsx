@@ -1,7 +1,7 @@
 import { getTrashedItems } from "@/lib/actions/trash";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { TrashList } from "@/components/trash/TrashList";
-import { Card } from "@/components/ui/Card";
+import { Alert } from "@/components/ui/Alert";
 
 export const dynamic = "force-dynamic";
 
@@ -22,9 +22,7 @@ export default async function TrashPage() {
         description="削除した予定・タスクを戻せます（完全削除は元に戻せません）"
       />
       {error ? (
-        <Card className="border-red-500/30 bg-red-500/5">
-          <p className="text-sm text-red-600">{error}</p>
-        </Card>
+        <Alert>{error}</Alert>
       ) : (
         <TrashList items={items} />
       )}

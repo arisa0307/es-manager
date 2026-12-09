@@ -252,7 +252,7 @@ export function FocusStats({
                 aria-label={`${shortDay(d)} 合計${formatDuration(total)}`}
                 aria-pressed={isSelected}
               >
-                <span className="h-4 text-[10px] tabular-nums text-muted-foreground">
+                <span className="h-4 text-[11px] tabular-nums text-muted-foreground">
                   {compactHours(total)}
                 </span>
                 <div
@@ -278,7 +278,7 @@ export function FocusStats({
                   })}
                 </div>
                 <span
-                  className={`mt-1 text-[10px] leading-tight ${d === today ? "font-semibold text-foreground" : "text-muted-foreground"}`}
+                  className={`mt-1 text-[11px] leading-tight ${d === today ? "font-semibold text-foreground" : "text-muted-foreground"}`}
                 >
                   {shortDay(d)}
                   <br />({formatWeekday(d)})
@@ -451,7 +451,7 @@ function SessionRow({ session }: { session: FocusSessionEntry }) {
           </div>
         </div>
       )}
-      {error && <p className="mt-1 text-xs text-red-600">{error}</p>}
+      {error && <p className="mt-1 text-xs text-red-600 dark:text-red-400">{error}</p>}
     </li>
   );
 }

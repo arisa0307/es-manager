@@ -6,6 +6,7 @@ import Link from "next/link";
 import { isFeatureEnabled } from "@/lib/features-server";
 import { classifySession, groupOf } from "@/lib/focus-categories";
 import { getFocusDayString } from "@/lib/utils";
+import { Alert } from "@/components/ui/Alert";
 
 export const dynamic = "force-dynamic";
 
@@ -13,7 +14,7 @@ export default async function FocusPage() {
   // 個人向け機能。オフの人には中身を出さない（記録したデータは残っている）
   if (!(await isFeatureEnabled("focus"))) {
     return (
-      <div className="max-w-2xl mx-auto px-4 py-10">
+      <div className="max-w-2xl mx-auto">
         <Card>
           <p className="text-sm text-foreground">集中タイマーはオフになっています。</p>
           <p className="mt-1 text-xs text-muted-foreground">
@@ -43,10 +44,8 @@ export default async function FocusPage() {
 
   if (error || !data) {
     return (
-      <div className="max-w-2xl mx-auto px-4 py-10">
-        <Card className="border-red-500/30 bg-red-500/5">
-          <p className="text-sm text-red-600">{error}</p>
-        </Card>
+      <div className="max-w-2xl mx-auto">
+        <Alert>{error}</Alert>
       </div>
     );
   }

@@ -67,7 +67,7 @@ export function CompanyEventForm({
       className="space-y-3"
     >
       {error && (
-        <p className="text-sm text-red-600 bg-red-500/10 rounded-md px-3 py-2">
+        <p className="text-sm text-red-600 dark:text-red-400 bg-red-500/10 rounded-md px-3 py-2">
           {error}
         </p>
       )}

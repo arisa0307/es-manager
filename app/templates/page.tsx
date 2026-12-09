@@ -1,7 +1,7 @@
 import { getTemplates } from "@/lib/actions/templates";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { TemplateList } from "@/components/templates/TemplateList";
-import { Card } from "@/components/ui/Card";
+import { Alert } from "@/components/ui/Alert";
 
 export const dynamic = "force-dynamic";
 
@@ -27,9 +27,7 @@ export default async function TemplatesPage({
         description={`${templates.length} 件 — ES登録時に挿入できます`}
       />
       {error ? (
-        <Card className="border-red-500/30 bg-red-500/5">
-          <p className="text-sm text-red-600">{error}</p>
-        </Card>
+        <Alert>{error}</Alert>
       ) : (
         <TemplateList templates={templates} />
       )}
